@@ -1,0 +1,13 @@
+<section class="container">
+  <div class="content">
+    <h1>Math Multiplication Practice</h1>
+    <p class="subtitle">Select a set to practice:</p>
+    <div class="sets">
+      @for (set of sets; track set) {
+        <a [routerLink]="['/practice', set]" class="set-button">
+          Set {{ set }}
+        </a>
+      }
+    </div>
+  </div>
+</section>

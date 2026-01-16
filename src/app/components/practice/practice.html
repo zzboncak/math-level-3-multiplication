@@ -1,0 +1,55 @@
+<section class="container">
+  <div class="practice-card">
+    <!-- Header -->
+    <div class="header">
+      <h1>Set {{ set() }}</h1>
+      <div class="score">Score: {{ score() }}/{{ problems().length }}</div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-bar" [style.width.%]="progressPercentage()"></div>
+    </div>
+
+    <!-- Practice Content -->
+    @if (!isComplete()) {
+      <div class="practice-content">
+        @if (currentProblem()) {
+          <div class="problem">
+            <h2>What is {{ currentProblem().num1 }} × {{ currentProblem().num2 }}?</h2>
+            <div class="input-group">
+              <input
+                type="number"
+                [(ngModel)]="userAnswer"
+                (keypress)="handleKeyPress($event)"
+                placeholder="Enter your answer"
+                class="input-field"
+                [attr.aria-label]="'Enter answer for ' + currentProblem().num1 + ' times ' + currentProblem().num2"
+              />
+              <button (click)="submitAnswer()" class="submit-btn">Submit</button>
+            </div>
+
+            @if (feedback().type === 'success') {
+              <div class="feedback success">
+                {{ feedback().message }}
+              </div>
+            } @else if (feedback().type === 'error') {
+              <div class="feedback error">
+                {{ feedback().message }}
+              </div>
+            }
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="completion">
+        <h2>🎉 Set Complete!</h2>
+        <p class="final-score">You got {{ score() }} out of {{ problems().length }} correct!</p>
+        <div class="completion-buttons">
+          <button (click)="tryAgain()" class="btn try-again">Try Again</button>
+          <button (click)="goHome()" class="btn go-home">Go Home</button>
+        </div>
+      </div>
+    }
+  </div>
+</section>
